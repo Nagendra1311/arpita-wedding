@@ -82,7 +82,7 @@ export function WeddingCardPage() {
       </section>
 
       {/* 2. OUR LOVE STORY (3D POLAROIDS WITH INTERACTIVE DEPTH) */}
-      <LoveStory3D />
+      {/* <LoveStory3D /> */}
 
       {/* 3. WEDDING EVENTS (3D GLASS CEREMONIAL CARDS) */}
       <WeddingEvents3D />
@@ -115,7 +115,7 @@ export function WeddingCardPage() {
       <RsvpEnvelope3D />
 
       {/* 7. OUR GALLERY (3D ROUNDED PHOTO CARDS WITH LIGHTBOX) */}
-      <Gallery3D />
+      {/* <Gallery3D /> */}
 
       {/* 8. WARDROBE PLANNER SECTION */}
       <WardrobePlanner3D />

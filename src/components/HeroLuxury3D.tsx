@@ -46,7 +46,7 @@ export function HeroLuxury3D() {
       {/* BACKGROUND COUPLE HERO IMAGE - MAXIMUM CLARITY WITHOUT OVERLAYS */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/couple_hero.jpg"
+          src="/images/Pic_hi.png"
           alt="Arpita & Manish Wedding Celebration"
           fill
           priority

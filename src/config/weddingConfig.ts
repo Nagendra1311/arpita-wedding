@@ -73,8 +73,8 @@ export const weddingConfig: WeddingConfig = {
     hashtag: "#ManniKiMini",
   },
   family: {
-    brideParents: "Aruna Adak & Late Jagodish Adak",
-    groomParents: "Sharda Devi & Lakhinder Sahni",
+    brideParents: "Smt Aruna Adak & Late Shree Jagodish Adak",
+    groomParents: "Smt Sharda Devi & Shree Lakhinder Sahni",
     specialBlessing: "Late Alpana Porey (Beloved Bua)",
   },
   shloka: {
