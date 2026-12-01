@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Calendar, Clock, RotateCcw, Heart, Eye } from "lucide-react";
 import { triggerCelebration, playChimeSound } from "./CelebrationEffects";
 import { weddingConfig } from "@/config/weddingConfig";
-import { RoyalCornerFlourish } from "./RoyalOrnaments";
 
 export function ScratchCardDate() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -13,6 +12,8 @@ export function ScratchCardDate() {
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
   const isScratchingRef = useRef(false);
   const lastCheckTimeRef = useRef(0);
+  const isScratchedRef = useRef(false);
+  const lastWidthRef = useRef(0);
 
   const [isScratched, setIsScratched] = useState(false);
   const [scratchPercent, setScratchPercent] = useState(0);
@@ -59,6 +60,8 @@ export function ScratchCardDate() {
     const rect = canvas.getBoundingClientRect();
     const w = rect.width || 360;
     const h = rect.height || 390;
+    lastWidthRef.current = w;
+    isScratchedRef.current = false;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.floor(w * dpr);
@@ -152,7 +155,14 @@ export function ScratchCardDate() {
   useEffect(() => {
     initCanvas();
     const handleResize = () => {
-      initCanvas();
+      // Skip mobile vertical URL-bar resizes and never re-cover an already revealed card
+      if (isScratchedRef.current) return;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const currentW = canvas.getBoundingClientRect().width;
+      if (Math.abs(currentW - lastWidthRef.current) > 4) {
+        initCanvas();
+      }
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -160,6 +170,7 @@ export function ScratchCardDate() {
 
   // Trigger grand reveal with confetti & celebration
   const triggerReveal = useCallback(() => {
+    isScratchedRef.current = true;
     setIsScratched(true);
     setScratchPercent(100);
     triggerCelebration(0.5, 0.45);
@@ -302,6 +313,7 @@ export function ScratchCardDate() {
 
   // Reset and scratch again
   const handleScratchAgain = () => {
+    isScratchedRef.current = false;
     setIsScratched(false);
     setScratchPercent(0);
     setHasInteracted(false);
@@ -323,24 +335,15 @@ export function ScratchCardDate() {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: false, amount: 0.2 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="w-full max-w-md mx-auto my-6 px-3"
-    >
+    <div className="w-full max-w-md mx-auto my-6 px-3">
       {/* Container Frame with 3D Luxury Glass Arch styling */}
       <div
         ref={containerRef}
         className="relative rounded-3xl p-1 bg-gradient-to-b from-[#FDE68A] via-[#D4AF37] to-[#4A0E2E] shadow-[0_25px_60px_rgba(212,175,55,0.28)] hover:shadow-[0_30px_70px_rgba(212,175,55,0.38)] transition-all duration-300"
       >
         <div className="relative rounded-[22px] overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FCF3F7] to-[#FDF0F5] border-2 border-[#D4AF37]/50 min-h-[390px] flex flex-col items-center justify-between p-6 text-center select-none shadow-inner">
-          {/* Corner Ornaments */}
-          <RoyalCornerFlourish position="top-left" />
-          <RoyalCornerFlourish position="top-right" />
-          <RoyalCornerFlourish position="bottom-left" />
-          <RoyalCornerFlourish position="bottom-right" />
+          {/* Subtle top & bottom foil accent bars */}
+          <div className="pointer-events-none absolute inset-x-6 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
           
           {/* UNDERNEATH: REVEALED WEDDING DATE CARD */}
           <div className="w-full flex flex-col items-center justify-center py-2">
@@ -490,6 +493,6 @@ export function ScratchCardDate() {
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

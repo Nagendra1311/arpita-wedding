@@ -1,82 +1,62 @@
 "use client";
 
 import React from "react";
-import { Sparkles, Heart } from "lucide-react";
 
 /**
- * Traditional Indian Luxury Mandala Watermark
- * Features concentric floral petals, chakras, and sacred geometry
+ * Crisp Royal Lotus & Filigree Crest for section headers
  */
-export function MandalaBackground({
-  size = 500,
-  opacity = 0.08,
-  className = "",
-  reverse = false,
-}: {
-  size?: number;
-  opacity?: number;
-  className?: string;
-  reverse?: boolean;
-}) {
+export function RoyalLotusCrest({ className = "" }: { className?: string }) {
   return (
-    <div
-      className={`pointer-events-none absolute select-none flex items-center justify-center ${
-        reverse ? "animate-spin-slow-reverse" : "animate-spin-slow"
-      } ${className}`}
-      style={{
-        width: size,
-        height: size,
-        opacity,
-      }}
-    >
-      <svg
-        viewBox="0 0 200 200"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full text-[#D4AF37]"
-      >
-        {/* Outer Ring */}
-        <circle cx="100" cy="100" r="95" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" />
-        <circle cx="100" cy="100" r="88" stroke="currentColor" strokeWidth="0.6" />
-        <circle cx="100" cy="100" r="80" stroke="currentColor" strokeWidth="1" />
+    <div className={`flex items-center justify-center select-none ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 120 36" fill="none" className="w-28 h-8 text-[#D4AF37]">
+        {/* Side hairline flourishes */}
+        <path d="M4 22 H40 C44 22 47 20 49 18" stroke="currentColor" strokeWidth="1" opacity="0.65" />
+        <path d="M116 22 H80 C76 22 73 20 71 18" stroke="currentColor" strokeWidth="1" opacity="0.65" />
+        <circle cx="8" cy="22" r="1.5" fill="currentColor" opacity="0.7" />
+        <circle cx="112" cy="22" r="1.5" fill="currentColor" opacity="0.7" />
 
-        {/* 12 Outer Petals */}
-        {Array.from({ length: 12 }).map((_, i) => (
-          <g key={`petal-${i}`} transform={`rotate(${i * 30} 100 100)`}>
-            <path
-              d="M100 20 C108 38 116 55 100 70 C84 55 92 38 100 20 Z"
-              stroke="currentColor"
-              strokeWidth="0.75"
-              fill="currentColor"
-              fillOpacity="0.05"
-            />
-            <circle cx="100" cy="22" r="1.5" fill="currentColor" />
-          </g>
-        ))}
-
-        {/* Middle Ring & Rays */}
-        <circle cx="100" cy="100" r="58" stroke="currentColor" strokeWidth="0.8" />
-        <circle cx="100" cy="100" r="50" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 2" />
-
-        {/* 8 Inner Lotus Petals */}
-        {Array.from({ length: 8 }).map((_, i) => (
-          <g key={`lotus-${i}`} transform={`rotate(${i * 45} 100 100)`}>
-            <path
-              d="M100 50 C106 62 110 75 100 85 C90 75 94 62 100 50 Z"
-              stroke="currentColor"
-              strokeWidth="0.8"
-              fill="currentColor"
-              fillOpacity="0.08"
-            />
-            <circle cx="100" cy="52" r="1.2" fill="currentColor" />
-          </g>
-        ))}
-
-        {/* Central Core & Star */}
-        <circle cx="100" cy="100" r="30" stroke="currentColor" strokeWidth="0.9" />
-        <circle cx="100" cy="100" r="18" stroke="currentColor" strokeWidth="0.6" strokeDasharray="1.5 1.5" />
-        <circle cx="100" cy="100" r="6" fill="currentColor" fillOpacity="0.4" />
+        {/* Center Stylized Lotus */}
+        <path
+          d="M60 4 C64 11 66 17 60 25 C54 17 56 11 60 4 Z"
+          fill="currentColor"
+          fillOpacity="0.22"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M60 25 C52 22 48 16 49 10 C54 12 58 18 60 25 Z"
+          fill="currentColor"
+          fillOpacity="0.14"
+          stroke="currentColor"
+          strokeWidth="1.1"
+        />
+        <path
+          d="M60 25 C68 22 72 16 71 10 C66 12 62 18 60 25 Z"
+          fill="currentColor"
+          fillOpacity="0.14"
+          stroke="currentColor"
+          strokeWidth="1.1"
+        />
+        <path d="M45 27 C52 29 68 29 75 27" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+        <circle cx="60" cy="30" r="1.6" fill="currentColor" />
       </svg>
+    </div>
+  );
+}
+
+/**
+ * Ornate Royal Section Divider for editorial rhythm
+ */
+export function RoyalSectionSeparator({ className = "" }: { className?: string }) {
+  return (
+    <div className={`w-full max-w-3xl mx-auto px-6 py-2 flex items-center justify-center gap-4 select-none ${className}`} aria-hidden="true">
+      <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D4AF37]/45 to-[#D4AF37]/75" />
+      <div className="flex items-center gap-2 text-[#D4AF37]">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/70" />
+        <div className="w-2.5 h-2.5 rotate-45 border border-[#D4AF37] bg-[#FFF9E6]" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]/70" />
+      </div>
+      <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#D4AF37]/45 to-[#D4AF37]/75" />
     </div>
   );
 }
@@ -105,21 +85,15 @@ export function RoyalCornerFlourish({
   };
 
   return (
-    <div className={`pointer-events-none absolute select-none z-10 w-8 h-8 opacity-45 ${getTransform()} ${className}`}>
+    <div className={`pointer-events-none absolute select-none z-10 w-7 h-7 opacity-40 ${getTransform()} ${className}`}>
       <svg viewBox="0 0 40 40" fill="none" className="w-full h-full text-[#D4AF37]">
         <path
           d="M2 38 V14 C2 7.37 7.37 2 14 2 H38"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.4"
           strokeLinecap="round"
         />
-        <path
-          d="M6 34 V16 C6 10.48 10.48 6 16 6 H34"
-          stroke="currentColor"
-          strokeWidth="0.8"
-          strokeDasharray="2 2"
-        />
-        <circle cx="14" cy="14" r="2.5" fill="currentColor" />
+        <circle cx="14" cy="14" r="2" fill="currentColor" />
       </svg>
     </div>
   );
@@ -132,10 +106,40 @@ export function ShimmerDivider({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center gap-3 my-3 select-none ${className}`}>
       <div className="h-[1px] w-14 bg-gradient-to-r from-transparent via-[#D4AF37] to-[#D4AF37]" />
-      <div className="relative rotate-45 w-2 h-2 bg-[#D4AF37] shadow-[0_0_8px_rgba(212,175,55,0.8)]">
+      <div className="relative rotate-45 w-2 h-2 bg-[#D4AF37] shadow-[0_0_8px_rgba(212,175,55,0.65)]">
         <div className="absolute inset-0.5 bg-[#FFF9E6]" />
       </div>
       <div className="h-[1px] w-14 bg-gradient-to-l from-transparent via-[#D4AF37] to-[#D4AF37]" />
+    </div>
+  );
+}
+
+/**
+ * Subtle static Mandala Watermark (exported for LoveStory3D / ornamental cards)
+ */
+export function MandalaBackground({
+  size = 450,
+  opacity = 0.05,
+  className = "",
+}: {
+  size?: number;
+  opacity?: number;
+  className?: string;
+  reverse?: boolean;
+}) {
+  return (
+    <div
+      className={`pointer-events-none absolute select-none flex items-center justify-center ${className}`}
+      style={{ width: size, height: size, opacity }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 200 200" fill="none" className="w-full h-full text-[#D4AF37]">
+        <circle cx="100" cy="100" r="95" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" />
+        <circle cx="100" cy="100" r="88" stroke="currentColor" strokeWidth="0.6" />
+        <circle cx="100" cy="100" r="58" stroke="currentColor" strokeWidth="0.8" />
+        <circle cx="100" cy="100" r="30" stroke="currentColor" strokeWidth="0.9" />
+        <circle cx="100" cy="100" r="6" fill="currentColor" fillOpacity="0.4" />
+      </svg>
     </div>
   );
 }

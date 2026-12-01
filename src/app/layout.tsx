@@ -10,6 +10,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://arpita-manish-wedding.vercel.app"),
   title: `${weddingConfig.couple.fullName} | Wedding Invitation #${weddingConfig.couple.hashtag.replace("#", "")}`,
   description: `${weddingConfig.event.tagline}. Join us to celebrate the wedding of ${weddingConfig.couple.fullName} on ${weddingConfig.event.weddingDateFormatted}.`,
   openGraph: {

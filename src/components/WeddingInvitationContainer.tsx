@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { GoldenParticles } from "@/components/GoldenParticles";
 import { WeddingLogo } from "@/components/WeddingLogo";
@@ -11,8 +11,17 @@ import { weddingConfig } from "@/config/weddingConfig";
 export function WeddingInvitationContainer() {
   const [stage, setStage] = useState<"SEALED" | "OPENING" | "PLAYING">("SEALED");
   const videoPlayerRef = useRef<PortraitVideoPlayerHandle | null>(null);
+  const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { animation } = weddingConfig;
+
+  useEffect(() => {
+    return () => {
+      if (openTimerRef.current) {
+        clearTimeout(openTimerRef.current);
+      }
+    };
+  }, []);
 
   // Handle guest tapping "Open Invitation"
   const handleOpenInvitation = () => {
@@ -28,7 +37,7 @@ export function WeddingInvitationContainer() {
 
     const holdMs = (animation.logoHoldDurationSeconds || 2.5) * 1000;
 
-    setTimeout(() => {
+    openTimerRef.current = setTimeout(() => {
       // 3. Smoothly fade logo out and automatically start portrait video with original audio
       setStage("PLAYING");
       if (videoPlayerRef.current) {

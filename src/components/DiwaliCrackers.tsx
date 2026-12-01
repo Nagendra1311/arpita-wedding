@@ -22,19 +22,23 @@ interface Rocket {
   color: string;
 }
 
+const MAX_SPARKS = 140;
+
 export function DiwaliCrackers() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animId: number;
+    let animId = 0;
+    let isInView = true;
 
     const setCanvasSize = () => {
-      if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = rect.width || window.innerWidth || 800;
@@ -42,22 +46,25 @@ export function DiwaliCrackers() {
 
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       return { w, h };
     };
 
-    let { w, h } = setCanvasSize() || { w: 800, h: 700 };
+    let { w, h } = setCanvasSize();
 
     const handleResize = () => {
-      const res = setCanvasSize();
-      if (res) {
-        w = res.w;
-        h = res.h;
-      }
+      ({ w, h } = setCanvasSize());
     };
 
     window.addEventListener("resize", handleResize);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
 
     const sparks: Spark[] = [];
     const rockets: Rocket[] = [];
@@ -72,31 +79,36 @@ export function DiwaliCrackers() {
       "#FFFFFF", // Diamond White Spark
     ];
 
-    // Create an explosion burst
+    const pushSpark = (spark: Spark) => {
+      if (sparks.length >= MAX_SPARKS) {
+        sparks.shift();
+      }
+      sparks.push(spark);
+    };
+
     const explode = (ex: number, ey: number, baseColor?: string) => {
-      const count = Math.floor(Math.random() * 20) + 40; // 40-60 sparks
+      const count = Math.floor(Math.random() * 14) + 32;
       const chosenColor = baseColor || festiveColors[Math.floor(Math.random() * festiveColors.length)];
 
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 4.5 + 1.2;
+        const speed = Math.random() * 4.2 + 1.2;
         const color = Math.random() > 0.35 ? chosenColor : "#FFFFFF";
 
-        sparks.push({
+        pushSpark({
           x: ex,
           y: ey,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           color,
           alpha: 1,
-          decay: Math.random() * 0.018 + 0.014,
-          size: Math.random() * 2.8 + 1.2,
+          decay: Math.random() * 0.018 + 0.016,
+          size: Math.random() * 2.5 + 1.2,
           trail: [],
         });
       }
     };
 
-    // Launch a rocket cracker shooting up
     const launchRocket = () => {
       const startX = Math.random() * (w * 0.8) + w * 0.1;
       const startY = h - 10;
@@ -112,44 +124,27 @@ export function DiwaliCrackers() {
       });
     };
 
-    // Fountain / Anar spark effect from bottom corners
     const emitAnarSparks = () => {
-      // Left Anar fountain
-      for (let i = 0; i < 2; i++) {
+      const emitSide = (x: number, color: string) => {
         const angle = -Math.PI / 2 + (Math.random() * 0.7 - 0.35);
         const speed = Math.random() * 4 + 2;
-        sparks.push({
-          x: Math.random() * 40 + 20,
+        pushSpark({
+          x,
           y: h - 15,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          color: Math.random() > 0.5 ? "#FFD700" : "#FFF",
+          color: Math.random() > 0.5 ? color : "#FFFFFF",
           alpha: 0.9,
-          decay: 0.035,
+          decay: 0.038,
           size: Math.random() * 2 + 1,
           trail: [],
         });
-      }
+      };
 
-      // Right Anar fountain
-      for (let i = 0; i < 2; i++) {
-        const angle = -Math.PI / 2 + (Math.random() * 0.7 - 0.35);
-        const speed = Math.random() * 4 + 2;
-        sparks.push({
-          x: w - (Math.random() * 40 + 20),
-          y: h - 15,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          color: Math.random() > 0.5 ? "#FFA000" : "#FFF",
-          alpha: 0.9,
-          decay: 0.035,
-          size: Math.random() * 2 + 1,
-          trail: [],
-        });
-      }
+      emitSide(Math.random() * 40 + 20, "#FFD700");
+      emitSide(w - (Math.random() * 40 + 20), "#FFA000");
     };
 
-    // Initial bursts
     explode(w * 0.25, h * 0.25, "#FFD700");
     explode(w * 0.75, h * 0.3, "#FF1744");
 
@@ -157,18 +152,20 @@ export function DiwaliCrackers() {
     let lastDirectBurstTime = Date.now();
 
     const render = () => {
-      ctx.clearRect(0, 0, w, h);
+      if (!isInView || document.hidden) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
 
+      ctx.clearRect(0, 0, w, h);
       const now = Date.now();
 
-      // Launch rockets periodically
-      if (now - lastRocketTime > 1200) {
+      if (now - lastRocketTime > 1400) {
         launchRocket();
         lastRocketTime = now;
       }
 
-      // Occasional random mid-air bursts
-      if (now - lastDirectBurstTime > 1900) {
+      if (now - lastDirectBurstTime > 2100) {
         explode(
           Math.random() * (w * 0.8) + w * 0.1,
           Math.random() * (h * 0.45) + 50
@@ -176,27 +173,27 @@ export function DiwaliCrackers() {
         lastDirectBurstTime = now;
       }
 
-      // Emit continuous anar fountain crackles
       emitAnarSparks();
 
-      // Update & Draw Rockets
       for (let r = rockets.length - 1; r >= 0; r--) {
         const rock = rockets[r];
         rock.y += rock.vy;
 
-        // Sparkle tail behind rocket
-        ctx.save();
+        // Glow halo without costly shadowBlur
+        ctx.globalAlpha = 0.35;
+        ctx.beginPath();
+        ctx.arc(rock.x, rock.y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = rock.color;
+        ctx.fill();
+
+        ctx.globalAlpha = 1;
         ctx.beginPath();
         ctx.arc(rock.x, rock.y, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#FFF";
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = rock.color;
+        ctx.fillStyle = "#FFFFFF";
         ctx.fill();
-        ctx.restore();
 
-        // Dropping sparks from rocket tail
-        if (Math.random() > 0.3) {
-          sparks.push({
+        if (Math.random() > 0.35) {
+          pushSpark({
             x: rock.x + (Math.random() * 4 - 2),
             y: rock.y + (Math.random() * 4 + 2),
             vx: (Math.random() - 0.5) * 1.5,
@@ -209,14 +206,12 @@ export function DiwaliCrackers() {
           });
         }
 
-        // Explode when rocket reaches target height
         if (rock.y <= rock.targetY || rock.vy >= 0) {
           explode(rock.x, rock.y, rock.color);
           rockets.splice(r, 1);
         }
       }
 
-      // Update & Draw Sparks
       for (let s = sparks.length - 1; s >= 0; s--) {
         const sp = sparks[s];
         sp.trail.push({ x: sp.x, y: sp.y });
@@ -224,8 +219,8 @@ export function DiwaliCrackers() {
 
         sp.x += sp.vx;
         sp.y += sp.vy;
-        sp.vy += 0.07; // gravity
-        sp.vx *= 0.98; // air drag
+        sp.vy += 0.07;
+        sp.vx *= 0.98;
         sp.alpha -= sp.decay;
 
         if (sp.alpha <= 0) {
@@ -233,12 +228,10 @@ export function DiwaliCrackers() {
           continue;
         }
 
-        // Draw spark with trailing light
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, sp.alpha);
+        const safeAlpha = Math.max(0, sp.alpha);
 
-        // Draw spark trail
         if (sp.trail.length > 1) {
+          ctx.globalAlpha = safeAlpha * 0.7;
           ctx.beginPath();
           ctx.moveTo(sp.trail[0].x, sp.trail[0].y);
           for (let t = 1; t < sp.trail.length; t++) {
@@ -249,23 +242,28 @@ export function DiwaliCrackers() {
           ctx.stroke();
         }
 
-        // Draw spark head with glowing halo
+        // Soft outer glow + crisp core
+        ctx.globalAlpha = safeAlpha * 0.3;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = sp.color;
+        ctx.fill();
+
+        ctx.globalAlpha = safeAlpha;
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
         ctx.fillStyle = sp.color;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = sp.color;
         ctx.fill();
-
-        ctx.restore();
       }
+      ctx.globalAlpha = 1;
 
       animId = requestAnimationFrame(render);
     };
 
-    render();
+    animId = requestAnimationFrame(render);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animId);
     };

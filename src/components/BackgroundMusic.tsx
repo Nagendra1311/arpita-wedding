@@ -63,27 +63,6 @@ export function BackgroundMusic() {
     const audio = audioRef.current;
     if (!audio) return;
 
-    // 1. Attempt to play with sound immediately when website opens
-    playWithSound();
-
-    // 2. Global gesture unlock: ANY first click, tap, pointerdown, or touch on the website
-    // immediately unmutes and starts audio automatically!
-    const handleUserGesture = () => {
-      if (!userPausedRef.current) {
-        const el = audioRef.current;
-        if (el) {
-          el.muted = false;
-          el.volume = 0.8;
-          el.play()
-            .then(() => {
-              setIsPlaying(true);
-              setNeedsGesture(false);
-            })
-            .catch(() => {});
-        }
-      }
-    };
-
     const gestureEvents = [
       "click",
       "touchstart",
@@ -92,6 +71,38 @@ export function BackgroundMusic() {
       "mousedown",
       "keydown",
     ];
+
+    let unlocked = false;
+
+    const removeGestureListeners = () => {
+      gestureEvents.forEach((evt) => {
+        window.removeEventListener(evt, handleUserGesture, true);
+        document.removeEventListener(evt, handleUserGesture, true);
+      });
+    };
+
+    // 2. Global gesture unlock: ANY first click, tap, pointerdown, or touch on the website
+    // immediately unmutes, starts audio automatically, then cleans up listeners
+    const handleUserGesture = () => {
+      if (unlocked || userPausedRef.current) return;
+      const el = audioRef.current;
+      if (!el) return;
+
+      el.preload = "auto";
+      el.muted = false;
+      el.volume = 0.8;
+      el.play()
+        .then(() => {
+          unlocked = true;
+          setIsPlaying(true);
+          setNeedsGesture(false);
+          removeGestureListeners();
+        })
+        .catch(() => {});
+    };
+
+    // 1. Attempt to play with sound immediately when website opens
+    playWithSound();
 
     gestureEvents.forEach((evt) => {
       window.addEventListener(evt, handleUserGesture, { capture: true, passive: true });
@@ -107,10 +118,7 @@ export function BackgroundMusic() {
     document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
-      gestureEvents.forEach((evt) => {
-        window.removeEventListener(evt, handleUserGesture, true);
-        document.removeEventListener(evt, handleUserGesture, true);
-      });
+      removeGestureListeners();
       document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [playWithSound]);
@@ -123,14 +131,14 @@ export function BackgroundMusic() {
         src={musicSrc}
         autoPlay
         loop
-        preload="auto"
+        preload="metadata"
         playsInline
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => {
-          if (userPausedRef.current) {
-            setIsPlaying(false);
+        onPlay={() => {
+          if (!audioRef.current?.muted) {
+            setIsPlaying(true);
           }
         }}
+        onPause={() => setIsPlaying(false)}
       />
 
       {/* TOP INVITATION SOUND PROMPT (Displays only if browser strictly blocks initial silent sound) */}

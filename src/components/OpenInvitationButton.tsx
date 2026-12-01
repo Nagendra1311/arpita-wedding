@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Sparkles, Heart } from "lucide-react";
 
@@ -10,7 +10,6 @@ interface OpenInvitationButtonProps {
 }
 
 export function OpenInvitationButton({ onOpen, isOpening }: OpenInvitationButtonProps) {
-  const [isHovered, setIsHovered] = useState(false);
 
   return (
     <motion.div
@@ -37,8 +36,6 @@ export function OpenInvitationButton({ onOpen, isOpening }: OpenInvitationButton
       <button
         onClick={onOpen}
         disabled={isOpening}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
         className="group relative flex items-center justify-center gap-3 px-8 py-3.5 md:px-10 md:py-4 rounded-full bg-gradient-to-b from-luxury-850/90 via-luxury-900/95 to-luxury-950/95 text-gold-200 border border-gold-400/60 shadow-[0_4px_25px_rgba(196,155,56,0.25)] hover:border-gold-300 hover:shadow-[0_0_35px_rgba(212,179,94,0.45)] transition-all duration-500 active:scale-95 cursor-pointer backdrop-blur-md overflow-hidden"
       >
         {/* Shimmer Light Streak on Button */}

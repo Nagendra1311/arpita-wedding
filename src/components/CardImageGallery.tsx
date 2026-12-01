@@ -1,36 +1,44 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Maximize2, X, Layers } from "lucide-react";
 import { weddingConfig } from "@/config/weddingConfig";
 import { Card3DTilt } from "./Card3DTilt";
-import { RoyalCornerFlourish } from "./RoyalOrnaments";
+import { ShimmerDivider, RoyalLotusCrest } from "./RoyalOrnaments";
+import { SideReveal } from "./ScrollReveal";
 
 export function CardImageGallery() {
   const { cardImages, couple } = weddingConfig;
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"cover" | "details">("cover");
 
+  useEffect(() => {
+    if (!selectedImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedImage]);
+
   return (
-    <section className="w-full max-w-4xl mx-auto py-12 px-4">
+    <section className="w-full max-w-4xl mx-auto py-12 px-4 overflow-hidden">
       {/* Section Header */}
-      <div className="text-center mb-8">
+      <SideReveal direction="left">
+        <div className="text-center mb-8">
+        <RoyalLotusCrest className="mb-2" />
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#4A0E2E]/10 border border-[#D4AF37]/50 text-[#4A0E2E] mb-3">
           <Layers className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span className="font-serif text-xs uppercase tracking-[0.25em] font-semibold">
             Original Invitation Card
           </span>
         </div>
-        <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#4A0E2E] tracking-wider uppercase">
+        <h2 className="font-serif text-3xl md:text-4xl font-extrabold text-[#4A0E2E] tracking-wider">
           Royal Wedding Invitation
         </h2>
-        <div className="flex items-center justify-center gap-3 my-3">
-          <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#D4AF37]" />
-          <div className="rotate-45 w-1.5 h-1.5 bg-[#D4AF37]" />
-          <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#D4AF37]" />
-        </div>
+        <ShimmerDivider className="my-3" />
         <p className="font-cormorant italic text-sm md:text-base text-[#7A1D49] max-w-md mx-auto">
           Tap on either card to view in full crystal-clear resolution.
         </p>
@@ -58,10 +66,12 @@ export function CardImageGallery() {
             Ceremony Details Card
           </button>
         </div>
-      </div>
+        </div>
+      </SideReveal>
 
       {/* Card Display Container with 3D Tilt */}
-      <div className="flex justify-center">
+      <SideReveal direction="right" delay={0.1}>
+        <div className="flex justify-center">
         <Card3DTilt intensity={8} glare={true} className="max-w-2xl w-full">
           <motion.div
             key={activeTab}
@@ -69,13 +79,8 @@ export function CardImageGallery() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4 }}
             onClick={() => setSelectedImage(activeTab === "cover" ? cardImages.cover : cardImages.details)}
-            className="group relative cursor-pointer rounded-2xl overflow-hidden shadow-[0_15px_40px_rgba(74,14,46,0.22)] border-2 border-[#D4AF37]/60 w-full bg-black/5"
+            className="group relative cursor-pointer rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(74,14,46,0.16)] border border-[#D4AF37]/60 w-full bg-white p-2"
           >
-            {/* Corner Ornaments */}
-            <RoyalCornerFlourish position="top-left" />
-            <RoyalCornerFlourish position="top-right" />
-            <RoyalCornerFlourish position="bottom-left" />
-            <RoyalCornerFlourish position="bottom-right" />
             {/* Card Image */}
             <div className="relative w-full aspect-[4/3] sm:aspect-[1.414/1]">
               <Image
@@ -97,7 +102,8 @@ export function CardImageGallery() {
             </div>
           </motion.div>
         </Card3DTilt>
-      </div>
+        </div>
+      </SideReveal>
 
       {/* Lightbox Modal */}
       <AnimatePresence>

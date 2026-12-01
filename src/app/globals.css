@@ -199,3 +199,11 @@ video::-webkit-media-controls-panel {
   border: 1px solid rgba(253, 230, 138, 0.6);
   box-shadow: 0 20px 50px rgba(74, 14, 46, 0.08), 0 8px 20px rgba(212, 175, 55, 0.14);
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

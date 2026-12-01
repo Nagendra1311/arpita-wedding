@@ -3,11 +3,16 @@ export interface WeddingEvent {
   subTitle?: string;
   date: string;
   time: string;
+  timingDetail?: string;
   theme: string;
   dressCode: string;
   colorScheme: string;
   accentColor: string;
   badgeColor: string;
+  glowColor?: string;
+  bgGradient?: string;
+  calDate?: string;
+  isMain?: boolean;
   icon: string;
   description: string;
 }
@@ -87,7 +92,7 @@ export const weddingConfig: WeddingConfig = {
     date: "18th January 2027",
     weddingDate: "18th January 2027",
     weddingDateFormatted: "Monday, January 18, 2027",
-    weddingDateIso: "2027-01-18T18:00:00",
+    weddingDateIso: "2027-01-18T18:00:00+05:30",
     venue: "Tridhara Community Hall",
     venueName: "Tridhara Community Hall",
     venueAddress: "3a, Dover Terrace, Ballygunge, Kolkata, West Bengal 700019",
@@ -100,11 +105,15 @@ export const weddingConfig: WeddingConfig = {
       subTitle: "Musical Night of Celebration",
       date: "17ᵗʰ January 2027",
       time: "Evening",
+      timingDetail: "7:00 PM Onwards",
       theme: "Glam Night",
       dressCode: "Indo-Western / Contemporary",
       colorScheme: "Royal Burgundy, Plum & Sequins",
-      accentColor: "#6B1D45",
+      accentColor: "#BE123C",
       badgeColor: "#0D9488",
+      glowColor: "rgba(190, 18, 60, 0.35)",
+      bgGradient: "from-[#BE123C]/10 via-[#FFF5F8] to-[#FCEDF2]",
+      calDate: "20270117T133000Z/20270117T183000Z",
       icon: "Music",
       description: "An evening filled with music, rhythm, dance performances, and glamour.",
     },
@@ -113,11 +122,15 @@ export const weddingConfig: WeddingConfig = {
       subTitle: "Auspicious Turmeric Blessing",
       date: "18ᵗʰ January 2027",
       time: "Morning",
+      timingDetail: "10:00 AM Onwards",
       theme: "Bright & Cheerful",
       dressCode: "Yellow / Pastel / Floral",
       colorScheme: "Marigold Yellow, Mustard & Floral",
       accentColor: "#D97706",
       badgeColor: "#EAB308",
+      glowColor: "rgba(217, 119, 6, 0.35)",
+      bgGradient: "from-[#D97706]/10 via-[#FFFDF9] to-[#FFFBEB]",
+      calDate: "20270118T043000Z/20270118T083000Z",
       icon: "Sun",
       description: "A joyful morning bathed in bright, cheerful yellow tones as auspicious turmeric is lovingly applied.",
     },
@@ -126,11 +139,16 @@ export const weddingConfig: WeddingConfig = {
       subTitle: "The Sacred Vows & Phere",
       date: "18ᵗʰ January 2027",
       time: "Evening",
+      timingDetail: "7:00 PM Onwards",
       theme: "Traditional",
       dressCode: "Traditional (Saree / Kurta / Sherwani)",
       colorScheme: "Royal Gold, Crimson & Silk",
       accentColor: "#881337",
       badgeColor: "#881337",
+      glowColor: "rgba(136, 19, 55, 0.45)",
+      bgGradient: "from-[#881337]/15 via-[#FFF1F2] to-[#FFE4E6]",
+      calDate: "20270118T133000Z/20270118T183000Z",
+      isMain: true,
       icon: "Heart",
       description: "The sacred saat phere and traditional wedding ceremony solemnizing the union of two souls.",
     },
