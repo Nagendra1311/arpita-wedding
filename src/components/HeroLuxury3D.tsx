@@ -72,6 +72,7 @@ export function HeroLuxury3D() {
         {/* Video Teaser Button */}
         <Link
           href="/video"
+          prefetch={false}
           className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white font-serif text-[11px] sm:text-xs uppercase tracking-wider font-semibold shadow-md transition-all active:scale-95"
         >
           <Film className="w-3.5 h-3.5 text-[#FDE68A]" />

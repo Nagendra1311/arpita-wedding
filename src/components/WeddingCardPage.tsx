@@ -179,6 +179,7 @@ export function WeddingCardPage() {
           <div className="mt-6">
             <Link
               href="/video"
+              prefetch={false}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-white text-[#4A0E2E] border border-[#D4AF37] font-serif text-xs uppercase tracking-wider font-bold shadow-[0_4px_16px_rgba(212,175,55,0.25)] hover:shadow-[0_8px_25px_rgba(212,175,55,0.35)] transition-all active:scale-95 transform hover:-translate-y-0.5"
             >
               <Film className="w-3.5 h-3.5 text-[#D4AF37]" />

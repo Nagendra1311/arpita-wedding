@@ -140,7 +140,7 @@ export const weddingConfig: WeddingConfig = {
     details: "/card/card_details.jpg",
   },
   media: {
-    videoSrc: "/invitation.mp4",
+    videoSrc: "/images/video.mp4",
     musicSrc: "/music/music.mp3",
   },
   animation: {
