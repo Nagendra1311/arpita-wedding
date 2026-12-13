@@ -34,6 +34,11 @@ export function RoyalOpeningIntro({
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const finishedRef = useRef(false);
 
+  const onCurtainOpeningRef = useRef(onCurtainOpening);
+  const onCompleteRef = useRef(onComplete);
+  onCurtainOpeningRef.current = onCurtainOpening;
+  onCompleteRef.current = onComplete;
+
   const finishIntro = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
@@ -42,9 +47,9 @@ export function RoyalOpeningIntro({
     } catch {
       // Ignore storage access restriction
     }
-    onCurtainOpening();
-    onComplete();
-  }, [onCurtainOpening, onComplete]);
+    onCurtainOpeningRef.current();
+    onCompleteRef.current();
+  }, []);
 
   const handleSkip = () => {
     tlRef.current?.kill();
@@ -116,7 +121,7 @@ export function RoyalOpeningIntro({
       // STAGE 2: Burgundy Velvet Curtains Part Organically from Center (1.05s -> 2.75s)
       tl.call(
         () => {
-          onCurtainOpening();
+          onCurtainOpeningRef.current();
         },
         undefined,
         1.45
@@ -170,7 +175,7 @@ export function RoyalOpeningIntro({
     return () => {
       ctx.revert();
     };
-  }, [finishIntro, onCurtainOpening]);
+  }, [finishIntro]);
 
   return (
     <div

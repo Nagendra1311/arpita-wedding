@@ -25,6 +25,7 @@ export function WeddingHero({ revealActive = true }: WeddingHeroProps) {
   const [openingVideo, setOpeningVideo] = useState(false);
 
   // Staggered GSAP entrance synchronized with Stage 3 of RoyalOpeningIntro
+  // Uses fromTo only on vertical glide while ensuring items never lock at opacity 0
   useEffect(() => {
     if (typeof window === "undefined") return;
     const container = introStaggerRef.current;
@@ -34,26 +35,18 @@ export function WeddingHero({ revealActive = true }: WeddingHeroProps) {
     const items = container.querySelectorAll("[data-hero-stagger]");
     if (reduced || !items.length) return;
 
-    if (!revealActive) {
-      gsap.set(items, { opacity: 0, y: 18 });
-      return;
-    }
-
-    if (hasAnimatedTextRef.current) return;
+    if (!revealActive || hasAnimatedTextRef.current) return;
     hasAnimatedTextRef.current = true;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        items,
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
-          stagger: 0.11,
-          ease: "power3.out",
-        }
-      );
+      gsap.from(items, {
+        y: 16,
+        opacity: 0.25,
+        duration: 0.75,
+        stagger: 0.09,
+        ease: "power3.out",
+        clearProps: "opacity,transform",
+      });
     }, container);
 
     return () => ctx.revert();

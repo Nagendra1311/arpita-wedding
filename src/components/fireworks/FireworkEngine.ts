@@ -318,19 +318,19 @@ export class FireworkEngine {
     let targetY = this.height * 0.22;
 
     if (this.isMobile) {
-      // On mobile screens, keep bursts focused in top 12% - 28% corner sky regions
-      // cleanly above the couple's Jharokha portrait faces
+      // On mobile screens, keep bursts tucked into extreme top sky corners
+      // so center couple names and Jharokha portrait remain spotless
       if (zone === "left") {
-        targetX = this.width * (0.14 + Math.random() * 0.22);
+        targetX = this.width * (0.08 + Math.random() * 0.14);
       } else if (zone === "right") {
-        targetX = this.width * (0.64 + Math.random() * 0.22);
+        targetX = this.width * (0.78 + Math.random() * 0.14);
       } else {
         targetX =
           Math.random() > 0.5
-            ? this.width * (0.12 + Math.random() * 0.24)
-            : this.width * (0.64 + Math.random() * 0.24);
+            ? this.width * (0.08 + Math.random() * 0.14)
+            : this.width * (0.78 + Math.random() * 0.14);
       }
-      targetY = this.height * (0.11 + Math.random() * 0.16);
+      targetY = this.height * (0.08 + Math.random() * 0.11);
     } else {
       // On desktop, concentrate bursts in left/right sky margins and upper sky corners
       // keeping the left typography & right Jharokha portrait clear
