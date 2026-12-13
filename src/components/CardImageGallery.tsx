@@ -24,48 +24,52 @@ export function CardImageGallery() {
   }, [selectedImage]);
 
   return (
-    <section className="w-full max-w-4xl mx-auto py-12 px-4 overflow-hidden">
+    <section
+      id="printed-invitation"
+      className="relative z-[10] w-full pt-10 pb-20 px-4 overflow-x-clip bg-gradient-to-b from-[#FFF7E6] via-[#FFFDF9] to-[#29091C]"
+    >
+      <div className="max-w-4xl mx-auto">
       {/* Section Header */}
       <SideReveal direction="left">
         <div className="text-center mb-8">
-        <RoyalLotusCrest className="mb-2" />
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#4A0E2E]/10 border border-[#D4AF37]/50 text-[#4A0E2E] mb-3">
-          <Layers className="w-3.5 h-3.5 text-[#D4AF37]" />
-          <span className="font-serif text-xs uppercase tracking-[0.25em] font-semibold">
-            Original Invitation Card
-          </span>
-        </div>
-        <h2 className="font-serif text-3xl md:text-4xl font-extrabold text-[#4A0E2E] tracking-wider">
-          Royal Wedding Invitation
-        </h2>
-        <ShimmerDivider className="my-3" />
-        <p className="font-cormorant italic text-sm md:text-base text-[#7A1D49] max-w-md mx-auto">
-          Tap on either card to view in full crystal-clear resolution.
-        </p>
+          <RoyalLotusCrest className="mb-2" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#4A0E2E]/10 border border-[#D4AF37]/50 text-[#9F1239] mb-3">
+            <Layers className="w-3.5 h-3.5 text-[#9F1239]" />
+            <span className="font-sans text-xs uppercase tracking-[0.22em] font-semibold">
+              Original Invitation Card
+            </span>
+          </div>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#4A0E2E] tracking-wider">
+            Royal Wedding Invitation
+          </h2>
+          <ShimmerDivider className="my-3" />
+          <p className="font-cormorant italic text-base text-[#7A1D49] max-w-md mx-auto">
+            Tap on either card to view in full crystal-clear resolution.
+          </p>
 
-        {/* Tab Switcher */}
-        <div className="flex items-center justify-center gap-2 mt-6">
-          <button
-            onClick={() => setActiveTab("cover")}
-            className={`px-5 py-2 rounded-full font-serif text-xs uppercase tracking-wider font-semibold transition-all ${
-              activeTab === "cover"
-                ? "bg-[#4A0E2E] text-[#F3E5AB] shadow-md border border-[#D4AF37]"
-                : "bg-white/80 text-[#4A0E2E] border border-[#4A0E2E]/20 hover:bg-white"
-            }`}
-          >
-            Front Cover Card
-          </button>
-          <button
-            onClick={() => setActiveTab("details")}
-            className={`px-5 py-2 rounded-full font-serif text-xs uppercase tracking-wider font-semibold transition-all ${
-              activeTab === "details"
-                ? "bg-[#4A0E2E] text-[#F3E5AB] shadow-md border border-[#D4AF37]"
-                : "bg-white/80 text-[#4A0E2E] border border-[#4A0E2E]/20 hover:bg-white"
-            }`}
-          >
-            Ceremony Details Card
-          </button>
-        </div>
+          {/* Tab Switcher */}
+          <div className="flex items-center justify-center gap-2 mt-6 font-sans">
+            <button
+              onClick={() => setActiveTab("cover")}
+              className={`px-5 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                activeTab === "cover"
+                  ? "bg-gradient-to-r from-[#4A0E2E] to-[#7A1D49] text-[#FFF9E6] shadow-md font-bold"
+                  : "bg-white text-[#4A0E2E] border border-[#D4AF37]/40 hover:bg-[#FFF3E0]"
+              }`}
+            >
+              Front Cover Card
+            </button>
+            <button
+              onClick={() => setActiveTab("details")}
+              className={`px-5 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                activeTab === "details"
+                  ? "bg-gradient-to-r from-[#4A0E2E] to-[#7A1D49] text-[#FFF9E6] shadow-md font-bold"
+                  : "bg-white text-[#4A0E2E] border border-[#D4AF37]/40 hover:bg-[#FFF3E0]"
+              }`}
+            >
+              Ceremony Details Card
+            </button>
+          </div>
         </div>
       </SideReveal>
 
@@ -79,7 +83,7 @@ export function CardImageGallery() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4 }}
             onClick={() => setSelectedImage(activeTab === "cover" ? cardImages.cover : cardImages.details)}
-            className="group relative cursor-pointer rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(74,14,46,0.16)] border border-[#D4AF37]/60 w-full bg-white p-2"
+            className="group relative cursor-pointer rounded-3xl overflow-hidden shadow-[0_16px_42px_rgba(74,14,46,0.14)] border border-[#D4AF37]/45 w-full bg-white p-2.5"
           >
             {/* Card Image */}
             <div className="relative w-full aspect-[4/3] sm:aspect-[1.414/1]">
@@ -92,8 +96,12 @@ export function CardImageGallery() {
                 priority
               />
 
-              {/* Hover overlay hint */}
-              <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              {/* Always-visible tap cue on touchscreens, smooth hover overlay on desktop */}
+              <div className="md:hidden absolute bottom-2.5 right-2.5 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#29091C]/88 text-[#FDE68A] font-sans text-[10px] uppercase tracking-wider font-semibold border border-[#D4AF37]/50 shadow-md backdrop-blur-sm">
+                <Maximize2 className="w-3 h-3 text-[#FDE68A]" />
+                <span>Tap to Zoom</span>
+              </div>
+              <div className="hidden md:flex absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-center justify-center">
                 <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-[#4A0E2E] font-serif text-xs uppercase tracking-wider font-semibold shadow-lg backdrop-blur-sm">
                   <Maximize2 className="w-3.5 h-3.5 text-[#D4AF37]" />
                   <span>Tap to Enlarge</span>
@@ -145,6 +153,7 @@ export function CardImageGallery() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </section>
   );
 }

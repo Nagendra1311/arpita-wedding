@@ -34,6 +34,7 @@ const config: Config = {
       fontFamily: {
         serif: ["Cinzel", "Playfair Display", "Georgia", "serif"],
         cormorant: ["'Cormorant Garamond'", "Baskerville", "serif"],
+        calligraphy: ["'Great Vibes'", "'Cormorant Garamond'", "cursive"],
         sans: ["Montserrat", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
       },
       animation: {

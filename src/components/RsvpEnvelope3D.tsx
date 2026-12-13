@@ -27,6 +27,9 @@ export function RsvpEnvelope3D() {
 
   const handleAttending = () => {
     triggerCelebration(0.5, 0.6);
+    window.dispatchEvent(
+      new CustomEvent("royal:firework-burst", { detail: { type: "rsvpSpecial" } })
+    );
     const msg = encodeURIComponent(
       `Dear ${couple.fullName}, we are delighted to attend your wedding celebration! Wishing you both a lifetime of love and joy! ❤️\n\n#ManniKiMini`
     );
@@ -36,6 +39,9 @@ export function RsvpEnvelope3D() {
   const handleSendWish = (e: React.FormEvent) => {
     e.preventDefault();
     triggerCelebration(0.5, 0.6);
+    window.dispatchEvent(
+      new CustomEvent("royal:firework-burst", { detail: { type: "rsvpSpecial" } })
+    );
     const namePart = guestName.trim() ? `From: ${guestName.trim()}\n` : "";
     const guestsPart = `Guests Attending: ${guestCount}\n\n`;
     const wishBody = customWish.trim() || "Sending you our heartfelt blessings on your special day!";
@@ -47,15 +53,23 @@ export function RsvpEnvelope3D() {
   };
 
   return (
-    <section id="rsvp-section" className="relative w-full py-16 px-4 bg-gradient-to-b from-[#3B0A24] via-[#4A0E2E] to-[#2B081B] text-white overflow-hidden my-6">
-      {/* Subtle Top & Bottom Gold Borders for the Full-Bleed Royal Contrast Band */}
-      <div className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#FDE68A]/70 to-transparent" />
-      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#FDE68A]/70 to-transparent" />
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[300px] rounded-full bg-[#D4AF37]/15 blur-3xl" />
+    <section id="rsvp-section" className="relative w-full py-16 sm:py-24 px-4 text-white overflow-x-clip">
+      {/* Night Royal Plum Background (z-[1]) so z-[5] RSVP Fireworks illuminate behind card */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#3B0A24] via-[#29091C] to-[#1F0615]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-14 z-[11] bg-gradient-to-b from-[#FFF9FB] to-transparent"
+        aria-hidden="true"
+      />
+      {/* Subtle Top & Bottom Gold Borders */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-[1px] z-[12] bg-gradient-to-r from-transparent via-[#FDE68A]/70 to-transparent" />
+      <div className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] z-[12] bg-gradient-to-r from-transparent via-[#FDE68A]/70 to-transparent" />
 
-      <div className="relative z-10 max-w-4xl mx-auto">
+      <div className="relative z-[20] max-w-4xl mx-auto">
         <Card3DTilt intensity={5} glare={false}>
-          <div className="rounded-3xl bg-white/10 backdrop-blur-xl p-6 sm:p-10 border border-[#FDE68A]/45 shadow-[0_25px_65px_rgba(0,0,0,0.45)]">
+          <div className="rounded-3xl bg-[#29091C]/80 backdrop-blur-md p-6 sm:p-10 border border-[#FDE68A]/45 shadow-[0_25px_65px_rgba(0,0,0,0.45)]">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               {/* LEFT: 3D INTERACTIVE ENVELOPE WITH OPENING FLAP (Slides from Left) */}
               <SideReveal direction="left" delay={0.1} className="md:col-span-5 flex justify-center py-4">

@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #FFF9FB;
-  --foreground: #2C061A;
+  --background: #1F0615;
+  --foreground: #FFF9E6;
 }
 
 * {
@@ -14,8 +14,9 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #FFF9FB;
-  color: #2C061A;
+  background-color: #1F0615;
+  color: #FFF9E6;
+  overflow-x: hidden;
 }
 
 body {
@@ -23,9 +24,10 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100%;
-  background-color: #FFF9FB;
-  color: #2C061A;
+  background-color: #1F0615;
+  color: #FFF9E6;
   touch-action: pan-y;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -198,6 +200,28 @@ video::-webkit-media-controls-panel {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(253, 230, 138, 0.6);
   box-shadow: 0 20px 50px rgba(74, 14, 46, 0.08), 0 8px 20px rgba(212, 175, 55, 0.14);
+}
+
+@keyframes jharokhaShimmer {
+  0%, 72% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.45;
+  }
+  88% {
+    transform: translateX(180%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(180%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-jharokha-shimmer {
+  animation: jharokhaShimmer 10s ease-in-out infinite;
 }
 
 .no-scrollbar::-webkit-scrollbar {

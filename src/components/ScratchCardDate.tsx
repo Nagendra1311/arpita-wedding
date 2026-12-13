@@ -6,7 +6,11 @@ import { Sparkles, Calendar, Clock, RotateCcw, Heart, Eye } from "lucide-react";
 import { triggerCelebration, playChimeSound } from "./CelebrationEffects";
 import { weddingConfig } from "@/config/weddingConfig";
 
-export function ScratchCardDate() {
+export function ScratchCardDate({
+  onScratchActiveChange,
+}: {
+  onScratchActiveChange?: (active: boolean) => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
@@ -168,13 +172,28 @@ export function ScratchCardDate() {
     return () => window.removeEventListener("resize", handleResize);
   }, [initCanvas]);
 
+  const calmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (calmTimerRef.current) clearTimeout(calmTimerRef.current);
+    };
+  }, []);
+
   // Trigger grand reveal with confetti & celebration
   const triggerReveal = useCallback(() => {
     isScratchedRef.current = true;
     setIsScratched(true);
     setScratchPercent(100);
     triggerCelebration(0.5, 0.45);
+    window.dispatchEvent(
+      new CustomEvent("royal:firework-burst", { detail: { type: "willow" } })
+    );
     playChimeSound();
+    if (calmTimerRef.current) clearTimeout(calmTimerRef.current);
+    calmTimerRef.current = setTimeout(() => {
+      onScratchActiveChange?.(false);
+    }, 900);
 
     const canvas = canvasRef.current;
     if (canvas) {
@@ -183,7 +202,7 @@ export function ScratchCardDate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
     }
-  }, []);
+  }, [onScratchActiveChange]);
 
   // Check scratch progress with throttling
   const checkScratchProgress = useCallback(() => {
@@ -275,6 +294,8 @@ export function ScratchCardDate() {
   const handleMouseDown = (e: React.MouseEvent) => {
     isScratchingRef.current = true;
     lastPointRef.current = null;
+    if (calmTimerRef.current) clearTimeout(calmTimerRef.current);
+    onScratchActiveChange?.(true);
     scratchAt(e.clientX, e.clientY);
   };
 
@@ -287,12 +308,17 @@ export function ScratchCardDate() {
     isScratchingRef.current = false;
     lastPointRef.current = null;
     checkScratchProgress();
+    if (!isScratchedRef.current) {
+      calmTimerRef.current = setTimeout(() => onScratchActiveChange?.(false), 600);
+    }
   };
 
   // Touch Handlers with passive-safe touch event handling
   const handleTouchStart = (e: React.TouchEvent) => {
     isScratchingRef.current = true;
     lastPointRef.current = null;
+    if (calmTimerRef.current) clearTimeout(calmTimerRef.current);
+    onScratchActiveChange?.(true);
     if (e.touches[0]) {
       scratchAt(e.touches[0].clientX, e.touches[0].clientY);
     }
@@ -309,6 +335,9 @@ export function ScratchCardDate() {
     isScratchingRef.current = false;
     lastPointRef.current = null;
     checkScratchProgress();
+    if (!isScratchedRef.current) {
+      calmTimerRef.current = setTimeout(() => onScratchActiveChange?.(false), 600);
+    }
   };
 
   // Reset and scratch again
@@ -319,6 +348,7 @@ export function ScratchCardDate() {
     setHasInteracted(false);
     lastPointRef.current = null;
     isScratchingRef.current = false;
+    onScratchActiveChange?.(false);
     setTimeout(() => {
       initCanvas();
     }, 50);
@@ -341,16 +371,16 @@ export function ScratchCardDate() {
         ref={containerRef}
         className="relative rounded-3xl p-1 bg-gradient-to-b from-[#FDE68A] via-[#D4AF37] to-[#4A0E2E] shadow-[0_25px_60px_rgba(212,175,55,0.28)] hover:shadow-[0_30px_70px_rgba(212,175,55,0.38)] transition-all duration-300"
       >
-        <div className="relative rounded-[22px] overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FCF3F7] to-[#FDF0F5] border-2 border-[#D4AF37]/50 min-h-[390px] flex flex-col items-center justify-between p-6 text-center select-none shadow-inner">
+        <div className="relative rounded-[22px] overflow-hidden bg-[#FFFDF8] border-2 border-[#D4AF37]/55 min-h-[390px] flex flex-col items-center justify-between p-6 text-center select-none shadow-inner">
           {/* Subtle top & bottom foil accent bars */}
           <div className="pointer-events-none absolute inset-x-6 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
           
           {/* UNDERNEATH: REVEALED WEDDING DATE CARD */}
           <div className="w-full flex flex-col items-center justify-center py-2">
             {/* Top Tag */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4A0E2E]/10 border border-[#4A0E2E]/20 text-[#4A0E2E] mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF4EC] border border-[#D4AF37]/40 text-[#3B0A24] mb-3">
               <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span className="font-serif text-[11px] uppercase tracking-widest font-semibold">
+              <span className="font-sans text-[11px] uppercase tracking-widest font-semibold">
                 Save The Auspicious Date
               </span>
             </div>
@@ -359,32 +389,32 @@ export function ScratchCardDate() {
             <h4 className="font-cormorant italic text-sm text-[#7A1D49] tracking-widest font-medium">
               Shubh Vivah &bull; The Wedding of
             </h4>
-            <h3 className="font-serif text-2xl md:text-3xl font-semibold text-[#4A0E2E] tracking-wider mt-0.5 mb-2">
+            <h3 className="font-serif text-2xl md:text-3xl font-bold text-[#3B0A24] tracking-wider mt-0.5 mb-2">
               {couple.fullName}
             </h3>
 
             {/* BIG HIGHLIGHTED DATE */}
             <div className="my-2 py-3 px-6 rounded-2xl bg-gradient-to-r from-[#4A0E2E] via-[#5D123A] to-[#4A0E2E] text-white shadow-[0_8px_25px_rgba(74,14,46,0.35)] border border-[#D4AF37]/60 w-full max-w-[290px]">
-              <div className="flex items-center justify-center gap-2 text-[#FDE68A] font-serif text-xs uppercase tracking-[0.2em] mb-1 font-medium">
+              <div className="flex items-center justify-center gap-2 text-[#FDE68A] font-sans text-xs uppercase tracking-[0.2em] mb-1 font-semibold">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Monday Evening</span>
               </div>
               <div className="font-serif text-3xl md:text-4xl font-bold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(212,175,55,0.4)]">
                 18 <span className="text-[#FDE68A] text-2xl font-light">|</span> JAN <span className="text-[#FDE68A] text-2xl font-light">|</span> 2027
               </div>
-              <p className="text-[11px] text-[#F3E5AB] font-serif tracking-widest uppercase mt-1">
+              <p className="text-[11px] text-[#F3E5AB] font-sans tracking-widest uppercase mt-1 font-medium">
                 Auspicious Muhurat
               </p>
             </div>
 
             {/* LIVE COUNTDOWN TIMER */}
             <div className="w-full mt-3 pt-3 border-t border-[#4A0E2E]/15">
-              <div className="flex items-center justify-center gap-1.5 text-xs font-serif text-[#7A1D49] tracking-widest uppercase mb-2">
+              <div className="flex items-center justify-center gap-1.5 text-xs font-sans text-[#7A1D49] tracking-widest uppercase mb-2 font-semibold">
                 <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>Countdown to the Big Day</span>
               </div>
 
-              <div className="grid grid-cols-4 gap-2 w-full max-w-[290px] mx-auto">
+              <div className="grid grid-cols-4 gap-2 w-full max-w-[290px] mx-auto font-sans">
                 {[
                   { label: "DAYS", val: timeLeft.days },
                   { label: "HOURS", val: timeLeft.hours },
@@ -393,12 +423,12 @@ export function ScratchCardDate() {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col items-center justify-center p-2 rounded-xl bg-white/90 border border-[#D4AF37]/40 shadow-sm"
+                    className="flex flex-col items-center justify-center p-2 rounded-xl bg-[#FAF4EC] border border-[#D4AF37]/40 shadow-sm"
                   >
-                    <span className="font-serif text-lg font-bold text-[#4A0E2E]">
+                    <span className="font-serif text-lg font-bold text-[#3B0A24]">
                       {item.val.toString().padStart(2, "0")}
                     </span>
-                    <span className="text-[9px] tracking-wider text-[#7A1D49] font-medium">
+                    <span className="text-[9px] tracking-wider text-[#7A1D49] font-semibold">
                       {item.label}
                     </span>
                   </div>
@@ -407,7 +437,7 @@ export function ScratchCardDate() {
             </div>
 
             {/* ACTION BUTTONS */}
-            <div className="flex flex-col sm:flex-row items-center gap-2 mt-4 w-full max-w-[290px]">
+            <div className="flex flex-col sm:flex-row items-center gap-2 mt-4 w-full max-w-[290px] font-sans">
               <a
                 href={getGoogleCalendarUrl()}
                 target="_blank"

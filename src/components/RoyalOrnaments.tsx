@@ -9,13 +9,11 @@ export function RoyalLotusCrest({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center select-none ${className}`} aria-hidden="true">
       <svg viewBox="0 0 120 36" fill="none" className="w-28 h-8 text-[#D4AF37]">
-        {/* Side hairline flourishes */}
         <path d="M4 22 H40 C44 22 47 20 49 18" stroke="currentColor" strokeWidth="1" opacity="0.65" />
         <path d="M116 22 H80 C76 22 73 20 71 18" stroke="currentColor" strokeWidth="1" opacity="0.65" />
         <circle cx="8" cy="22" r="1.5" fill="currentColor" opacity="0.7" />
         <circle cx="112" cy="22" r="1.5" fill="currentColor" opacity="0.7" />
 
-        {/* Center Stylized Lotus */}
         <path
           d="M60 4 C64 11 66 17 60 25 C54 17 56 11 60 4 Z"
           fill="currentColor"
@@ -40,6 +38,44 @@ export function RoyalLotusCrest({ className = "" }: { className?: string }) {
         <path d="M45 27 C52 29 68 29 75 27" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
         <circle cx="60" cy="30" r="1.6" fill="currentColor" />
       </svg>
+    </div>
+  );
+}
+
+/**
+ * Traditional Hanging Temple Bells Toran accent (Inspired by Arpita & Manish's wedding card)
+ */
+export function RoyalTempleBellsBanner({ className = "" }: { className?: string }) {
+  return (
+    <div
+      className={`pointer-events-none flex items-start justify-between px-6 sm:px-12 select-none ${className}`}
+      aria-hidden="true"
+    >
+      {[1, 2].map((side) => (
+        <svg key={side} viewBox="0 0 60 44" fill="none" className="w-12 h-9 sm:w-14 sm:h-10 text-[#D4AF37] opacity-75">
+          {/* Hanging cord */}
+          <line x1="16" y1="0" x2="16" y2="18" stroke="currentColor" strokeWidth="1" />
+          <line x1="42" y1="0" x2="42" y2="12" stroke="currentColor" strokeWidth="1" />
+          {/* Tall Bell */}
+          <path
+            d="M16 18 C12 18 10 23 9 29 H23 C22 23 20 18 16 18 Z"
+            fill="currentColor"
+            fillOpacity="0.28"
+            stroke="currentColor"
+            strokeWidth="1.1"
+          />
+          <circle cx="16" cy="31" r="1.8" fill="currentColor" />
+          {/* Small Bell */}
+          <path
+            d="M42 12 C39 12 37.5 16 37 20 H47 C46.5 16 45 12 42 12 Z"
+            fill="currentColor"
+            fillOpacity="0.22"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <circle cx="42" cy="21.5" r="1.4" fill="currentColor" />
+        </svg>
+      ))}
     </div>
   );
 }

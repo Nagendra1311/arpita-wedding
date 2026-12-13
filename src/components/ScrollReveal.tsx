@@ -1,24 +1,30 @@
 "use client";
 
-import React from "react";
-import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
+import React, { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
 
 interface SideRevealProps {
   children: React.ReactNode;
-  direction?: "left" | "right" | "up";
+  direction?: "left" | "right" | "up" | "down";
   delay?: number;
   distance?: number;
   className?: string;
 }
 
 /**
- * Smooth side-reveal entrance animation triggered as guest scrolls down
+ * Smooth scroll-triggered reveal with subtle 3D scale settle powered by Framer Motion.
  */
 export function SideReveal({
   children,
   direction = "left",
   delay = 0,
-  distance = 52,
+  distance = 48,
   className = "",
 }: SideRevealProps) {
   const prefersReduced = useReducedMotion();
@@ -32,15 +38,17 @@ export function SideReveal({
       ? { x: -distance, y: 0 }
       : direction === "right"
       ? { x: distance, y: 0 }
+      : direction === "down"
+      ? { x: 0, y: -Math.round(distance * 0.65) }
       : { x: 0, y: Math.round(distance * 0.7) };
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...initialOffset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0, scale: 0.965, ...initialOffset }}
+      whileInView={{ opacity: 1, scale: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{
-        duration: 0.72,
+        duration: 0.78,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -48,6 +56,47 @@ export function SideReveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+interface ParallaxDepthWrapperProps {
+  children: React.ReactNode;
+  offset?: number;
+  className?: string;
+}
+
+/**
+ * Framer Motion scroll-linked vertical depth drift for nested visual accents.
+ */
+export function ParallaxDepthWrapper({
+  children,
+  offset = 24,
+  className = "",
+}: ParallaxDepthWrapperProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.4,
+  });
+
+  const y = useTransform(smoothProgress, [0, 1], [offset, -offset]);
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={{ y }}>{children}</motion.div>
+    </div>
   );
 }
 

@@ -3,10 +3,11 @@ import "./globals.css";
 import { weddingConfig } from "@/config/weddingConfig";
 
 export const viewport: Viewport = {
-  themeColor: "#4A0E2E",
+  themeColor: "#1F0615",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -39,11 +40,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#FFF9FB] text-[#2C061A] font-sans antialiased min-h-screen">
+      <body className="bg-[#1F0615] text-[#FFF9E6] font-sans antialiased min-h-screen overflow-x-hidden">
         {children}
       </body>
     </html>
